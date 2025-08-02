@@ -9,6 +9,13 @@ const btnCreate = document.querySelector(".btncreate")
 btnCreate.addEventListener("click", () => {
     creatGrid(sizeRange.value)
 })
+ 
+const theColor = document.querySelector(".color");
+let selectedColor = "#000000ff"; // Initial color
+
+theColor.addEventListener("input", (event) => {
+  selectedColor = event.target.value;
+});
 
 let isDrawing = false;
 
@@ -25,18 +32,20 @@ function creatGrid(size) {
     idiv.style.width = `${cellSize}px`;
     idiv.style.height = `${cellSize}px`;
 
+    idiv
     idiv.addEventListener("mousedown", () => {
-      idiv.style.backgroundColor = "#a0c4ff";
+      idiv.style.backgroundColor = selectedColor;
     });
 
     idiv.addEventListener("mouseover", () => {
       if (isDrawing) {
-        idiv.style.backgroundColor = "#a0c4ff";
+        idiv.style.backgroundColor = selectedColor;
       }
     });
 
     container.appendChild(idiv);
   }
 }
+
 
 creatGrid(16); 
