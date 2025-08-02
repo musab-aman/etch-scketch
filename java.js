@@ -7,7 +7,7 @@ sizeRange.addEventListener('input', () => {
 const container = document.querySelector(".container");
 const btnCreate = document.querySelector(".btncreate") 
 btnCreate.addEventListener("click", () => {
-    creatGrid(sizeRange.value)
+    creatGrid(sizeRange.value);
 })
  
 const theColor = document.querySelector(".color");
@@ -45,7 +45,11 @@ function creatGrid(size) {
 
     container.appendChild(idiv);
   }
-}
 
+}
+const btnreset = document.querySelector(".btnreset");
+btnreset.addEventListener("click", () => {
+  creatGrid(sizeRange.value);
+})
 
 creatGrid(16); 
